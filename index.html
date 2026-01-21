@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RyanZempic Airways | Book Your Flight to Financial Wellness</title>
+    <meta name="description" content="Book flights on the world's first pharmaceutical airline. Destinations include: The Moon, Financial Freedom, and Skinny Legend status.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --ryanair-blue: #073590;
+            --ryanair-blue-dark: #042461;
+            --ryanair-yellow: #F7C72C;
+            --navy: #0a0e17;
+            --navy-light: #141c2e;
+            --white: #FFFFFF;
+            --cream: #FAF9F6;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --orange: #FF6B35;
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.75);
+            --text-muted: rgba(255, 255, 255, 0.45);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--navy);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        ::selection {
+            background: var(--ryanair-yellow);
+            color: var(--ryanair-blue);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--ryanair-blue);
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--ryanair-yellow);
+        }
+
+        .nav-logo {
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--white);
+            text-decoration: none;
+            padding: 16px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo .yellow {
+            color: var(--ryanair-yellow);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 0;
+            height: 100%;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 20px 24px;
+            transition: background 0.2s;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -3px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links a.active {
+            border-bottom-color: var(--ryanair-yellow);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-token {
+            background: var(--ryanair-yellow) !important;
+            color: var(--ryanair-blue) !important;
+            border-radius: 6px;
+            padding: 10px 20px !important;
+            margin: 10px 0;
+            border: none !important;
+        }
+
+        .nav-token:hover {
+            background: var(--white) !important;
+        }
+
+        @media (max-width: 900px) {
+            nav { padding: 0 16px; }
+            .nav-links a { padding: 16px 12px; font-size: 0.75rem; }
+            .nav-links a.hide-mobile { display: none; }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links { display: none; }
+        }
+
+        /* Hero / Booking Section */
+        .hero {
+            position: relative;
+            padding: 60px 20px 80px;
+            min-height: 600px;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('images/sky-bg.png') center center / cover no-repeat;
+            z-index: 0;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(7, 53, 144, 0.85) 0%,
+                rgba(7, 53, 144, 0.7) 50%,
+                rgba(10, 14, 23, 1) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--ryanair-yellow);
+            margin-bottom: 20px;
+        }
+
+        .hero-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Booking Card */
+        .booking-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 32px;
+            color: var(--navy);
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.4);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .booking-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 28px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 16px;
+        }
+
+        .booking-tab {
+            padding: 10px 20px;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #666;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .booking-tab.active {
+            background: var(--ryanair-blue);
+            color: var(--white);
+        }
+
+        .booking-tab:hover:not(.active) {
+            background: #f0f0f0;
+        }
+
+        .booking-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 700px) {
+            .booking-form {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            position: relative;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--navy);
+            background: var(--white);
+            transition: border-color 0.2s;
+            cursor: pointer;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--ryanair-blue);
+        }
+
+        .swap-btn {
+            position: absolute;
+            right: -30px;
+            top: 50%;
+            transform: translateY(25%);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #e0e0e0;
+            background: var(--white);
+            cursor: pointer;
+            font-size: 1rem;
+            z-index: 10;
+            transition: all 0.2s;
+        }
+
+        .swap-btn:hover {
+            border-color: var(--ryanair-blue);
+            background: var(--ryanair-blue);
+            color: var(--white);
+        }
+
+        .passenger-controls {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+        }
+
+        .passenger-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--ryanair-blue);
+            background: var(--white);
+            color: var(--ryanair-blue);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .passenger-btn:hover {
+            background: var(--ryanair-blue);
+            color: var(--white);
+        }
+
+        .passenger-count {
+            font-size: 1.1rem;
+            font-weight: 700;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        .search-btn {
+            grid-column: 1 / -1;
+            padding: 18px 32px;
+            background: var(--ryanair-yellow);
+            color: var(--ryanair-blue);
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .search-btn:hover {
+            background: var(--ryanair-blue);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(7, 53, 144, 0.3);
+        }
+
+        /* Promo Banner */
+        .promo-banner {
+            background: linear-gradient(135deg, var(--orange) 0%, #e85d2d 100%);
+            padding: 16px 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .promo-banner a {
+            color: var(--white);
+            text-decoration: underline;
+        }
+
+        /* Destinations Section */
+        .destinations {
+            padding: 80px 20px;
+            background: var(--navy);
+        }
+
+        .destinations .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--ryanair-yellow);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        @media (max-width: 1000px) {
+            .destinations-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 550px) {
+            .destinations-grid { grid-template-columns: 1fr; }
+        }
+
+        .destination-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ryanair-yellow);
+            box-shadow: 0 20px 40px -15px rgba(247, 199, 44, 0.3);
+        }
+
+        .destination-image {
+            height: 160px;
+            background: linear-gradient(135deg, var(--ryanair-blue) 0%, var(--ryanair-blue-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .destination-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .destination-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.3) 100%);
+        }
+
+        .destination-info {
+            padding: 20px;
+        }
+
+        .destination-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .destination-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .destination-price {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        .destination-price .from {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .destination-price .amount {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--ryanair-yellow);
+        }
+
+        .destination-price .token {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        /* Flight Results Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--white);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            color: var(--navy);
+        }
+
+        .modal-header {
+            background: var(--ryanair-blue);
+            color: var(--white);
+            padding: 24px 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--white);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-body {
+            padding: 28px;
+        }
+
+        .flight-card {
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .flight-card:hover {
+            border-color: var(--ryanair-blue);
+            box-shadow: 0 8px 24px rgba(7, 53, 144, 0.15);
+        }
+
+        .flight-card.selected {
+            border-color: var(--ryanair-yellow);
+            background: rgba(247, 199, 44, 0.05);
+        }
+
+        .flight-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .flight-class {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ryanair-blue);
+            background: rgba(7, 53, 144, 0.1);
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .flight-class.premium {
+            background: rgba(247, 199, 44, 0.2);
+            color: #996600;
+        }
+
+        .flight-price {
+            text-align: right;
+        }
+
+        .flight-price .amount {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--ryanair-blue);
+        }
+
+        .flight-price .per {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .flight-route {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 16px;
+        }
+
+        .flight-point {
+            flex: 1;
+        }
+
+        .flight-time {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .flight-city {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .flight-line {
+            flex: 2;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ccc;
+        }
+
+        .flight-line .line {
+            flex: 1;
+            height: 2px;
+            background: #e0e0e0;
+            position: relative;
+        }
+
+        .flight-line .line::before {
+            content: '✈️';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.2rem;
+        }
+
+        .flight-duration {
+            font-size: 0.75rem;
+            color: #999;
+            text-align: center;
+        }
+
+        .flight-tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .flight-tag {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            background: #f0f0f0;
+            border-radius: 20px;
+            color: #666;
+        }
+
+        .modal-footer {
+            padding: 20px 28px;
+            background: #f8f8f8;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-total {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .modal-total strong {
+            font-size: 1.3rem;
+            color: var(--navy);
+        }
+
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--ryanair-yellow);
+            color: var(--ryanair-blue);
+        }
+
+        .btn-primary:hover {
+            background: var(--ryanair-blue);
+            color: var(--white);
+        }
+
+        /* Confirmation Modal */
+        .confirmation-content {
+            text-align: center;
+            padding: 40px 28px;
+        }
+
+        .confirmation-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .confirmation-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .confirmation-subtitle {
+            color: #666;
+            margin-bottom: 32px;
+            font-size: 1rem;
+        }
+
+        .boarding-pass-preview {
+            background: linear-gradient(135deg, var(--cream) 0%, #f0ede5 100%);
+            border: 2px dashed #ccc;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 32px;
+            text-align: left;
+        }
+
+        .bp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid rgba(7, 53, 144, 0.1);
+        }
+
+        .bp-logo {
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: var(--ryanair-blue);
+        }
+
+        .bp-flight {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: var(--ryanair-blue);
+        }
+
+        .bp-route {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .bp-point {
+            text-align: center;
+        }
+
+        .bp-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .bp-city {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .bp-arrow {
+            font-size: 1.5rem;
+            color: var(--ryanair-yellow);
+        }
+
+        .bp-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .bp-detail label {
+            display: block;
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #999;
+            margin-bottom: 4px;
+        }
+
+        .bp-detail span {
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .buy-steps {
+            background: #f8f8f8;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: left;
+        }
+
+        .buy-steps h4 {
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+            color: var(--navy);
+        }
+
+        .buy-step {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        .buy-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .buy-step .num {
+            width: 24px;
+            height: 24px;
+            background: var(--ryanair-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        /* Why Section */
+        .why {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
+        }
+
+        .why .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 800px) {
+            .why-grid { grid-template-columns: 1fr; }
+        }
+
+        .why-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .why-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+        }
+
+        .why-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .why-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Cast Section */
+        .cast {
+            padding: 80px 20px;
+            background: var(--navy-light);
+        }
+
+        .cast .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cast-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 1000px) {
+            .cast-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 550px) {
+            .cast-grid { grid-template-columns: 1fr; }
+        }
+
+        .cast-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .cast-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--ryanair-yellow);
+        }
+
+        .cast-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--ryanair-yellow);
+        }
+
+        .cast-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--ryanair-blue) 0%, var(--navy) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            border-bottom: 3px solid var(--ryanair-yellow);
+        }
+
+        .cast-info {
+            padding: 20px;
+        }
+
+        .cast-role {
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 4px;
+        }
+
+        .cast-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .cast-quote {
+            font-size: 0.8rem;
+            font-style: italic;
+            color: var(--text-muted);
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 80px 20px;
+            background: var(--ryanair-blue);
+            text-align: center;
+            position: relative;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('images/sky-bg.png') center center / cover no-repeat;
+            opacity: 0.1;
+        }
+
+        .cta .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta-text {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 32px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta .btn-primary {
+            padding: 16px 32px;
+            font-size: 1.1rem;
+        }
+
+        .cta .btn-secondary {
+            padding: 16px 32px;
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .cta .btn-secondary:hover {
+            background: var(--white);
+            color: var(--ryanair-blue);
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            padding: 60px 20px;
+            background: var(--navy);
+            border-top: 3px solid var(--danger);
+        }
+
+        .disclaimer .container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .disclaimer-box {
+            background: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+        }
+
+        .disclaimer-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--danger);
+            margin-bottom: 12px;
+        }
+
+        .disclaimer-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy-light);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--ryanair-yellow);
+            margin-bottom: 8px;
+        }
+
+        .footer-tagline {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--ryanair-yellow);
+        }
+
+        .footer-disclaimer {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <a href="#" class="nav-logo">
+            ✈️ RYAN<span class="yellow">ZEMPIC</span> AIRWAYS
+        </a>
+        <div class="nav-links">
+            <a href="#" class="active">Book</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#crew" class="hide-mobile">Crew</a>
+            <a href="https://t.me/RyanZempicSOL" target="_blank" class="nav-token">Buy $RYZM</a>
+        </div>
+    </nav>
+
+    <!-- Promo Banner -->
+    <div class="promo-banner">
+        🎉 BIG IDIOT SALE! Flights from €16.99 in $RYZM — <a href="#destinations">Book Now</a> ✈️
+    </div>
+
+    <!-- Hero / Booking -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-header">
+                <div class="hero-badge">
+                    <span class="dot"></span>
+                    Now Trading on Solana
+                </div>
+                <h1 class="hero-title">Where would you like to fly today?</h1>
+                <p class="hero-subtitle">The world's first pharmaceutical airline. Lose weight, gain altitude.</p>
+            </div>
+
+            <div class="booking-card">
+                <div class="booking-tabs">
+                    <button class="booking-tab active">✈️ One Way</button>
+                    <button class="booking-tab">🔄 Return (2x Dose)</button>
+                    <button class="booking-tab">💉 Subscription</button>
+                </div>
+
+                <div class="booking-form">
+                    <div class="form-group" style="position: relative;">
+                        <label>From</label>
+                        <select id="departure">
+                            <option value="BROKE">💸 BROKE - Brokesville International</option>
+                            <option value="HEAVY">⚖️ HEAVY - Overweight Terminal</option>
+                            <option value="FOMO">😰 FOMO - Fear of Missing Out Hub</option>
+                            <option value="REKT">📉 REKT - Rektville Airport</option>
+                            <option value="NGMI">😢 NGMI - Never Gonna Make It Field</option>
+                        </select>
+                        <button class="swap-btn" onclick="swapAirports()">⇄</button>
+                    </div>
+
+                    <div class="form-group">
+                        <label>To</label>
+                        <select id="arrival">
+                            <option value="MOON">🌙 MOON - Lunar Gains Station</option>
+                            <option value="WAGMI">🚀 WAGMI - We're All Gonna Make It Int'l</option>
+                            <option value="SKINNY">✨ SKINNY - Skinny Legend Terminal</option>
+                            <option value="LAMBO">🏎️ LAMBO - Lamborghini Landing</option>
+                            <option value="RYAN">👑 RYAN - Reynolds International</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Departure Date</label>
+                        <input type="date" id="date" value="2026-01-21">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Passengers (Doses)</label>
+                        <div class="passenger-controls">
+                            <button class="passenger-btn" onclick="changePassengers(-1)">−</button>
+                            <span class="passenger-count" id="passengers">1 Degen</span>
+                            <button class="passenger-btn" onclick="changePassengers(1)">+</button>
+                        </div>
+                    </div>
+
+                    <button class="search-btn" onclick="searchFlights()">
+                        🔍 Search Flights
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations -->
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Popular Destinations</div>
+                <h2 class="section-title">Where will RyanZempic take you?</h2>
+            </div>
+
+            <div class="destinations-grid">
+                <div class="destination-card" onclick="quickBook('MOON')">
+                    <div class="destination-image">
+                        <img src="images/hero-sunset.png" alt="The Moon">
+                    </div>
+                    <div class="destination-info">
+                        <div class="destination-name">The Moon</div>
+                        <div class="destination-code">MOON · Lunar Gains Station</div>
+                        <div class="destination-price">
+                            <span class="from">from</span>
+                            <span class="amount">420</span>
+                            <span class="token">$RYZM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="destination-card" onclick="quickBook('WAGMI')">
+                    <div class="destination-image">
+                        <img src="images/ozempic-missiles.jpg" alt="WAGMI">
+                    </div>
+                    <div class="destination-info">
+                        <div class="destination-name">WAGMI City</div>
+                        <div class="destination-code">WAGMI · We're All Gonna Make It</div>
+                        <div class="destination-price">
+                            <span class="from">from</span>
+                            <span class="amount">690</span>
+                            <span class="token">$RYZM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="destination-card" onclick="quickBook('SKINNY')">
+                    <div class="destination-image">
+                        <img src="images/pharma-box-new.png" alt="Skinny Legend" style="object-fit: contain; background: #1a1a2e; padding: 10px;">
+                    </div>
+                    <div class="destination-info">
+                        <div class="destination-name">Skinny Legend</div>
+                        <div class="destination-code">SKINNY · Weight Loss Terminal</div>
+                        <div class="destination-price">
+                            <span class="from">from</span>
+                            <span class="amount">580</span>
+                            <span class="token">$RYZM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="destination-card" onclick="quickBook('RYAN')">
+                    <div class="destination-image">
+                        <img src="images/ryan-reynolds.png" alt="Reynolds International">
+                    </div>
+                    <div class="destination-info">
+                        <div class="destination-name">Reynolds Int'l</div>
+                        <div class="destination-code">RYAN · CEO Headquarters</div>
+                        <div class="destination-price">
+                            <span class="from">from</span>
+                            <span class="amount">1,699</span>
+                            <span class="token">$RYZM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why RyanZempic -->
+    <section class="why">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Why Fly With Us</div>
+                <h2 class="section-title">The 2% Solution</h2>
+            </div>
+
+            <div style="max-width: 700px; margin: 0 auto 50px; border-radius: 16px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.3);">
+                <img src="images/before-after.jpg" alt="Before and After RyanZempic" style="width: 100%; display: block;">
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card">
+                    <div class="why-icon">💉</div>
+                    <h3 class="why-title">In-Flight Medication</h3>
+                    <p class="why-text">Every seat comes with a complimentary dose. Lose weight while you travel. Side effects may include gains.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">⚖️</div>
+                    <h3 class="why-title">$580M Fuel Savings</h3>
+                    <p class="why-text">Lighter passengers = cheaper flights. It's not discrimination, it's aerodynamics. Thanks, Jefferies Research.</p>
+                </div>
+
+                <div class="why-card">
+                    <div class="why-icon">📶</div>
+                    <h3 class="why-title">Starlink Compatible</h3>
+                    <p class="why-text">2% fuel penalty from Wi-Fi? Offset by 2% lighter passengers. O'Leary in shambles. Musk vindicated.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cast / Crew -->
+    <section class="cast" id="crew">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">Your Cabin Crew</div>
+                <h2 class="section-title">Meet the team</h2>
+            </div>
+
+            <div class="cast-grid">
+                <div class="cast-card">
+                    <img src="images/elon-owner.png" alt="Captain Musk" class="cast-image">
+                    <div class="cast-info">
+                        <div class="cast-role">Captain</div>
+                        <h3 class="cast-name">Elon Musk</h3>
+                        <p class="cast-quote">"O'Leary is an utter idiot"</p>
+                    </div>
+                </div>
+
+                <div class="cast-card">
+                    <img src="images/ryan-reynolds.png" alt="Ryan Reynolds" class="cast-image">
+                    <div class="cast-info">
+                        <div class="cast-role">Flight Attendant</div>
+                        <h3 class="cast-name">Ryan Reynolds</h3>
+                        <p class="cast-quote">"Your in-flight medication, sir?"</p>
+                    </div>
+                </div>
+
+                <div class="cast-card">
+                    <img src="images/oleary-cope.png" alt="Michael O'Leary" class="cast-image">
+                    <div class="cast-info">
+                        <div class="cast-role">Former CEO (Fired)</div>
+                        <h3 class="cast-name">Michael O'Leary</h3>
+                        <p class="cast-quote">"2% fuel penalty!!!"</p>
+                    </div>
+                </div>
+
+                <div class="cast-card">
+                    <div class="cast-placeholder">🤖</div>
+                    <div class="cast-info">
+                        <div class="cast-role">Co-Pilot</div>
+                        <h3 class="cast-name">Grok AI</h3>
+                        <p class="cast-quote">"Calculating optimal gains..."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <h2 class="cta-title">Ready for takeoff? 🚀</h2>
+            <p class="cta-text">Join thousands of passengers on the world's first pharmaceutical airline. $RYZM is your boarding pass.</p>
+            <div class="cta-buttons">
+                <a href="https://letsbonk.io" target="_blank" class="btn btn-primary">Buy $RYZM Now</a>
+                <a href="https://t.me/RyanZempicSOL" target="_blank" class="btn btn-secondary">Join Telegram</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Disclaimer -->
+    <section class="disclaimer">
+        <div class="container">
+            <div class="disclaimer-box">
+                <h3 class="disclaimer-title">🚨 Safety Information</h3>
+                <p class="disclaimer-text">
+                    RyanZempic Airways is a parody. $RYZM is a meme coin with no utility. Not affiliated with Ryanair, Ozempic, Elon Musk, or Ryan Reynolds. This is not financial advice. Do not actually inject anything. In case of portfolio turbulence, memes will deploy automatically.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">✈️ RYANZEMPIC AIRWAYS</div>
+        <p class="footer-tagline">The 2% Solution — $RYZM on Solana</p>
+        <div class="footer-links">
+            <a href="https://twitter.com/RyanZempicSOL">Twitter</a>
+            <a href="https://t.me/RyanZempicSOL">Telegram</a>
+            <a href="#">DexScreener</a>
+            <a href="#">LetsBonk</a>
+        </div>
+        <p class="footer-disclaimer">Not a real airline. Not a real pharmaceutical. Just a meme coin. © 2026</p>
+    </footer>
+
+    <!-- Flight Results Modal -->
+    <div class="modal-overlay" id="flightModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">✈️ Available Flights</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="flightResults">
+                <!-- Flights inserted here -->
+            </div>
+            <div class="modal-footer">
+                <div class="modal-total">
+                    Total: <strong id="totalPrice">420 $RYZM</strong>
+                </div>
+                <button class="btn btn-primary" onclick="confirmBooking()">Continue to Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">🎉 Booking Confirmed!</h3>
+                <button class="modal-close" onclick="closeConfirmModal()">&times;</button>
+            </div>
+            <div class="confirmation-content">
+                <div class="confirmation-icon">✈️</div>
+                <h2 class="confirmation-title">You're on the list!</h2>
+                <p class="confirmation-subtitle">Your boarding pass is almost ready. Just one more step...</p>
+
+                <div class="boarding-pass-preview">
+                    <div class="bp-header">
+                        <span class="bp-logo">✈️ RYANZEMPIC AIRWAYS</span>
+                        <span class="bp-flight">RYZM-420</span>
+                    </div>
+                    <div class="bp-route">
+                        <div class="bp-point">
+                            <div class="bp-code" id="bpFrom">BROKE</div>
+                            <div class="bp-city">Brokesville</div>
+                        </div>
+                        <div class="bp-arrow">✈️ → </div>
+                        <div class="bp-point">
+                            <div class="bp-code" id="bpTo">MOON</div>
+                            <div class="bp-city">Lunar Station</div>
+                        </div>
+                    </div>
+                    <div class="bp-details">
+                        <div class="bp-detail">
+                            <label>Gate</label>
+                            <span>PHANTOM</span>
+                        </div>
+                        <div class="bp-detail">
+                            <label>Seat</label>
+                            <span>EARLY</span>
+                        </div>
+                        <div class="bp-detail">
+                            <label>Class</label>
+                            <span>DEGEN</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="buy-steps">
+                    <h4>💉 To Complete Your Booking:</h4>
+                    <div class="buy-step">
+                        <span class="num">1</span>
+                        <span>Download <strong>Phantom Wallet</strong> from phantom.app</span>
+                    </div>
+                    <div class="buy-step">
+                        <span class="num">2</span>
+                        <span>Buy <strong>SOL</strong> from Coinbase/Kraken and send to Phantom</span>
+                    </div>
+                    <div class="buy-step">
+                        <span class="num">3</span>
+                        <span>Visit <strong>LetsBonk</strong> and swap SOL for $RYZM</span>
+                    </div>
+                    <div class="buy-step">
+                        <span class="num">4</span>
+                        <span>Hold your $RYZM — you're now a passenger! ✈️</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 24px;">
+                    <a href="https://letsbonk.io" target="_blank" class="btn btn-primary" style="width: 100%;">
+                        Buy $RYZM to Complete Booking
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let passengerCount = 1;
+        let selectedFlight = null;
+
+        function changePassengers(delta) {
+            passengerCount = Math.max(1, Math.min(10, passengerCount + delta));
+            document.getElementById('passengers').textContent = 
+                passengerCount + (passengerCount === 1 ? ' Degen' : ' Degens');
+        }
+
+        function swapAirports() {
+            const from = document.getElementById('departure');
+            const to = document.getElementById('arrival');
+            from.style.transform = 'scale(0.95)';
+            to.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                from.style.transform = '';
+                to.style.transform = '';
+            }, 150);
+        }
+
+        function searchFlights() {
+            const from = document.getElementById('departure').value;
+            const to = document.getElementById('arrival').value;
+            
+            const flights = [
+                {
+                    class: 'Economy Dose',
+                    premium: false,
+                    departTime: '06:00',
+                    arriveTime: '∞',
+                    duration: 'HODL Duration',
+                    price: 420,
+                    tags: ['💉 1 Dose Included', '🥜 Peanuts Extra', '📉 Turbulence Expected']
+                },
+                {
+                    class: 'Business Dose',
+                    premium: false,
+                    departTime: '12:00',
+                    arriveTime: '🌙',
+                    duration: 'To The Moon',
+                    price: 690,
+                    tags: ['💉 2 Doses Included', '🍾 Free Copium', '📈 Priority Gains']
+                },
+                {
+                    class: 'First Class Injection',
+                    premium: true,
+                    departTime: '04:20',
+                    arriveTime: '🚀',
+                    duration: 'Instant Lambo',
+                    price: 1699,
+                    tags: ['💉 Unlimited Doses', '👑 Ryan Reynolds Service', '🏎️ Lambo Shuttle']
+                }
+            ];
+
+            let html = '';
+            flights.forEach((flight, i) => {
+                html += `
+                    <div class="flight-card ${i === 0 ? 'selected' : ''}" onclick="selectFlight(this, ${flight.price})">
+                        <div class="flight-header">
+                            <span class="flight-class ${flight.premium ? 'premium' : ''}">${flight.class}</span>
+                            <div class="flight-price">
+                                <div class="amount">${flight.price} $RYZM</div>
+                                <div class="per">per passenger</div>
+                            </div>
+                        </div>
+                        <div class="flight-route">
+                            <div class="flight-point">
+                                <div class="flight-time">${flight.departTime}</div>
+                                <div class="flight-city">${from}</div>
+                            </div>
+                            <div class="flight-line">
+                                <div class="line"></div>
+                            </div>
+                            <div class="flight-point" style="text-align: right;">
+                                <div class="flight-time">${flight.arriveTime}</div>
+                                <div class="flight-city">${to}</div>
+                            </div>
+                        </div>
+                        <div class="flight-duration">${flight.duration}</div>
+                        <div class="flight-tags">
+                            ${flight.tags.map(tag => `<span class="flight-tag">${tag}</span>`).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('flightResults').innerHTML = html;
+            selectedFlight = 420;
+            updateTotal();
+            document.getElementById('flightModal').classList.add('active');
+        }
+
+        function selectFlight(card, price) {
+            document.querySelectorAll('.flight-card').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            selectedFlight = price;
+            updateTotal();
+        }
+
+        function updateTotal() {
+            const total = selectedFlight * passengerCount;
+            document.getElementById('totalPrice').textContent = total.toLocaleString() + ' $RYZM';
+        }
+
+        function closeModal() {
+            document.getElementById('flightModal').classList.remove('active');
+        }
+
+        function confirmBooking() {
+            const from = document.getElementById('departure').value;
+            const to = document.getElementById('arrival').value;
+            
+            document.getElementById('bpFrom').textContent = from;
+            document.getElementById('bpTo').textContent = to;
+            
+            closeModal();
+            document.getElementById('confirmModal').classList.add('active');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirmModal').classList.remove('active');
+        }
+
+        function quickBook(destination) {
+            document.getElementById('arrival').value = destination;
+            searchFlights();
+        }
+
+        // Close modals on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
